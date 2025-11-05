@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hafta 7: Data Analysis & Visualization with AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --purple: #8b5cf6;
+            --dark: #1f2937;
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+            --text-dark: #111827;
+            --text-gray: #6b7280;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--bg-light);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2563eb 0%, #8b5cf6 50%, #10b981 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .header-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 0.25rem;
+        }
+
+        .instructor-info {
+            background: rgba(255,255,255,0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .progress-container {
+            background: rgba(255,255,255,0.2);
+            height: 4px;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: white;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .nav-tab:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .nav-tab.active {
+            background: white;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        .section {
+            background: var(--bg-white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .section-icon {
+            font-size: 2.5rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--text-gray);
+            margin-top: 0.25rem;
+        }
+
+        .card {
+            background: var(--bg-light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--primary);
+        }
+
+        .card.python {
+            border-left-color: #3776ab;
+            background: #f0f7ff;
+        }
+
+        .card.visualization {
+            border-left-color: var(--purple);
+            background: #faf5ff;
+        }
+
+        .card.ai-tool {
+            border-left-color: var(--secondary);
+            background: #f0fdf4;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-box {
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+
+        .info-box.success {
+            background: #f0fdf4;
+            border-color: var(--success);
+        }
+
+        .info-box.warning {
+            background: #fffbeb;
+            border-color: var(--warning);
+        }
+
+        .info-box.danger {
+            background: #fef2f2;
+            border-color: var(--danger);
+        }
+
+        .info-box.info {
+            background: #eff6ff;
+            border-color: var(--info);
+        }
+
+        .check-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .check-list li {
+            padding: 0.5rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .check-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            position: relative;
+            font-family: 'Fira Code', 'Courier New', monospace;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .code-block .comment {
+            color: #94a3b8;
+        }
+
+        .code-block .keyword {
+            color: #c084fc;
+        }
+
+        .code-block .string {
+            color: #86efac;
+        }
+
+        .code-block .function {
+            color: #60a5fa;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .copy-btn.copied {
+            background: var(--success);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #059669;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .activity {
+            background: linear-gradient(135deg, #2563eb 0%, #8b5cf6 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+
+        .activity-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .timer {
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .tool-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .tool-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .tool-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tool-name {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #2563eb 0%, #8b5cf6 100%);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table tr:hover {
+            background: var(--bg-light);
+        }
+
+        .step-guide {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 2px solid var(--primary);
+        }
+
+        .step {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .step:last-child {
+            border-bottom: none;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .step-description {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        .data-viz-demo {
+            background: var(--bg-light);
+            border: 2px dashed var(--primary);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .demo-placeholder {
+            font-size: 3rem;
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+        }
+
+        .section-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--border);
+        }
+
+        .example-box {
+            background: white;
+            border: 2px solid var(--secondary);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .example-title {
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .python-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #3776ab;
+            color: white;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .ai-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--secondary);
+            color: white;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.2rem;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .timer {
+                font-size: 2rem;
+            }
+
+            .tool-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        .footer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .chart-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0;
+            border: 2px dashed var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <h1>📊 Hafta 7: Data Analysis & Visualization with AI</h1>
+                    <p class="header-subtitle">Veriden İçgörüye: Modern Analiz Araçları</p>
+                </div>
+                <div class="instructor-info">
+                    👨‍🏫 <strong>Dr. Ersin Gündeğer</strong><br>
+                    📧 ersin.gundeger@istun.edu.tr
+                </div>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="showSection('intro')">🎯 Giriş</button>
+                <button class="nav-tab" onclick="showSection('why')">❓ Neden?</button>
+                <button class="nav-tab" onclick="showSection('python')">🐍 Python</button>
+                <button class="nav-tab" onclick="showSection('visualization')">📈 Görselleştirme</button>
+                <button class="nav-tab" onclick="showSection('ai-tools')">🤖 AI Tools</button>
+                <button class="nav-tab" onclick="showSection('handson')">💻 Hands-On</button>
+                <button class="nav-tab" onclick="showSection('homework')">📚 Ödev</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Section: Intro -->
+            <section id="intro" class="section active">
+                <div class="section-header">
+                    <span class="section-icon">🎯</span>
+                    <div>
+                        <h2 class="section-title">Tekniğe Geri Dönüyoruz!</h2>
+                        <p class="section-subtitle">Veriden Hikaye Çıkarmak</p>
+                    </div>
+                </div>
+
+                <div class="info-box info">
+                    <h3>📊 Neredeyiz?</h3>
+                    <div style="margin-top: 1rem;">
+                        <p><strong>✅ Hafta 1-2:</strong> AI ve prompt engineering temelleri</p>
+                        <p style="margin-top: 0.5rem;"><strong>✅ Hafta 3:</strong> Felsefe - AI anlar mı?</p>
+                        <p style="margin-top: 0.5rem;"><strong>✅ Hafta 4:</strong> Yaratıcılık - MusicAI</p>
+                        <p style="margin-top: 0.5rem;"><strong>✅ Hafta 5:</strong> Custom Apps - Google AI Studio</p>
+                        <p style="margin-top: 0.5rem;"><strong>✅ Hafta 6:</strong> Ethics & Bias</p>
+                        <p style="margin-top: 1rem; font-weight: 600; color: var(--primary);">
+                            🚀 Hafta 7: Data Analysis & Visualization - Teknik güç!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">🎯 Bugünkü Hedefler</h3>
+                    <ul class="check-list" style="margin-top: 1rem;">
+                        <li>Neden veri analizi bu kadar önemli? (Sağlık verileri örnekleriyle)</li>
+                        <li>Python basics - Sıfırdan analiz kodu yazmak</li>
+                        <li>Görselleştirme araçları - Grafik, chart, dashboard</li>
+                        <li>AI + Data = Süper güç kombinasyonu</li>
+                        <li>Hands-on: Gerçek sağlık verisi analizi</li>
+                        <li>Modern tools: ChatGPT Code Interpreter, Claude, Gemini</li>
+                    </ul>
+                </div>
+
+                <div class="activity">
+                    <h3 class="activity-title">💭 Başlamadan Önce: Bir Senaryo</h3>
+                    <p>Sizi bir araştırma ekibine davet ettiler:</p>
+                    <div style="background: rgba(255,255,255,0.2); padding: 1.5rem; border-radius: 8px; margin: 1rem 0; line-height: 2;">
+                        <strong>Görev:</strong> 1000 hastanın beslenme ve sağlık verilerini analiz edin.<br>
+                        <strong>Veri:</strong> Excel dosyası - yaş, cinsiyet, kilo, boy, besin alımı, sağlık skorları...<br>
+                        <strong>Soru:</strong> "Hangi besin grubu en çok etkili?"<br><br>
+                        <strong>Seçenek A:</strong> Excel'de manuel filtrele, hesapla, grafik yap → 5 saat<br>
+                        <strong>Seçenek B:</strong> Python + AI yardımı → 30 dakika
+                    </div>
+                    <p style="margin-top: 1rem; font-weight: 600;">
+                        Bugün Seçenek B'yi öğreneceğiz! 🚀
+                    </p>
+                </div>
+
+                <div class="info-box warning">
+                    <h3>⚠️ Önemli Not</h3>
+                    <p style="margin-top: 1rem;">
+                        Bu ders <strong>kodlama dersi değil!</strong> Ama temel Python bilgisi, 
+                        AI ile veri analizini çok daha güçlü yapar. Bugün:
+                    </p>
+                    <ul style="margin-top: 1rem; line-height: 2;">
+                        <li>✅ Kod yazmayı <strong>AI'dan</strong> isteyeceğiz</li>
+                        <li>✅ Kodu <strong>anlayacağız</strong> (her satırı değil, mantığı)</li>
+                        <li>✅ <strong>Modifiye</strong> edebileceğiz (AI yardımıyla)</li>
+                        <li>❌ Sıfırdan karmaşık kod yazmayacağız</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">📚 Prerequisites (Ön Gereksinimler)</h3>
+                    <p style="margin-top: 1rem; color: var(--text-gray);">
+                        Bugün için yanınızda olmalı:
+                    </p>
+                    <ul class="check-list" style="margin-top: 1rem;">
+                        <li>Laptop (zorunlu - hands-on yapacağız)</li>
+                        <li>ChatGPT Plus hesabı (veya Claude Pro, Gemini Advanced)</li>
+                        <li>Google Colab hesabı (ücretsiz - Google hesabı yeter)</li>
+                        <li>Merak ve sabır 😊</li>
+                    </ul>
+                </div>
+
+                <div class="section-nav">
+                    <div></div>
+                    <button class="btn btn-primary" onclick="showSection('why')">Neden Data Analysis? →</button>
+                </div>
+            </section>
+
+            <!-- Section: Why Data Analysis -->
+            <section id="why" class="section">
+                <div class="section-header">
+                    <span class="section-icon">❓</span>
+                    <div>
+                        <h2 class="section-title">Neden Data Analysis?</h2>
+                        <p class="section-subtitle">Sağlık Bilimlerinde Verinin Gücü</p>
+                    </div>
+                </div>
+
+                <div class="info-box success">
+                    <h3>💡 Temel Fikir</h3>
+                    <p style="margin-top: 1rem; font-size: 1.1rem; line-height: 1.8;">
+                        <strong>Veri analizi</strong>, ham verileri anlamlı bilgiye ve eyleme dönüştürme sanatıdır.
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        Sağlık bilimlerinde <strong>her karar</strong> veriye dayanmalı: 
+                        Hangi tedavi? Hangi diyet? Hangi ilaç dozajı? Hangi hasta risk altında?
+                    </p>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1rem;">🏥 Sağlık Bilimlerinde Veri Analizi Örnekleri</h3>
+
+                <div class="example-box">
+                    <div class="example-title">
+                        💊 Eczacılık: İlaç Yan Etki Analizi
+                    </div>
+                    <p style="margin-top: 1rem; color: var(--text-gray); line-height: 1.8;">
+                        <strong>Problem:</strong> Yeni bir ilaç piyasaya çıktı. Farklı yaş gruplarında, 
+                        farklı dozajlarda ne kadar yan etki görülüyor?
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        <strong>Veri:</strong> 5000 hastadan yan etki raporları<br>
+                        <strong>Analiz:</strong> Hangi gruplar en riskli? Hangi yan etkiler en yaygın?<br>
+                        <strong>Aksiyon:</strong> Dozaj ayarlaması, risk grubu uyarısı
+                    </p>
+                </div>
+
+                <div class="example-box">
+                    <div class="example-title">
+                        🥗 Beslenme ve Diyetetik: Diyet Etkinliği
+                    </div>
+                    <p style="margin-top: 1rem; color: var(--text-gray); line-height: 1.8;">
+                        <strong>Problem:</strong> Üç farklı diyet programı deniyorsunuz. Hangisi daha etkili?
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        <strong>Veri:</strong> 300 hasta - başlangıç kilosu, 3 aylık takip, besin alımı<br>
+                        <strong>Analiz:</strong> Ortalama kilo kaybı, compliance oranı, sağlık göstergeleri<br>
+                        <strong>Aksiyon:</strong> En etkili diyet programını belirle, personalize et
+                    </p>
+                </div>
+
+                <div class="example-box">
+                    <div class="example-title">
+                        🩺 Hemşirelik: Hasta Sonuçları ve Bakım Kalitesi
+                    </div>
+                    <p style="margin-top: 1rem; color: var(--text-gray); line-height: 1.8;">
+                        <strong>Problem:</strong> Yoğun bakımda hangi faktörler hasta sonuçlarını etkiliyor?
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        <strong>Veri:</strong> Vital signs, ilaçlar, müdahaleler, hasta demografisi<br>
+                        <strong>Analiz:</strong> Risk faktörleri, kritik zaman pencereleri, etkili müdahaleler<br>
+                        <strong>Aksiyon:</strong> Erken uyarı sistemleri, optimize bakım protokolleri
+                    </p>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1rem;">📊 Veri Analizi Süreci</h3>
+
+                <div class="step-guide">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <div class="step-title">Soru Tanımlama</div>
+                            <div class="step-description">
+                                Neyi öğrenmek istiyoruz?<br>
+                                <em>Örnek: "Protein alımı ile kas kütlesi arasında ilişki var mı?"</em>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <div class="step-title">Veri Toplama</div>
+                            <div class="step-description">
+                                Hangi verilere ihtiyacımız var? Nereden elde ederiz?<br>
+                                <em>Örnek: Hasta kayıtları, anketler, laboratuvar sonuçları</em>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <div class="step-title">Veri Temizleme</div>
+                            <div class="step-description">
+                                Eksik veri, yanlış girişler, outlier'lar...<br>
+                                <em>En çok zaman alan adım! (Toplam işin %60-80'i)</em>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <div class="step-title">Exploratory Data Analysis (EDA)</div>
+                            <div class="step-description">
+                                Veriye ilk bakış: Dağılımlar, ortalamalar, ilişkiler...<br>
+                                <em>Hikayeyi bulmaya başlıyoruz</em>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <div class="step-title">İstatistiksel Analiz</div>
+                            <div class="step-description">
+                                Hipotez testleri, korelasyon, regresyon...<br>
+                                <em>Bulduklarımız anlamlı mı?</em>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <div class="step-title">Görselleştirme</div>
+                            <div class="step-description">
+                                Grafikler, chartlar, dashboards...<br>
+                                <em>Hikayeyi anlatıyoruz - resim bin kelimeye bedel!</em>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">7</div>
+                        <div class="step-content">
+                            <div class="step-title">Sonuç ve Aksiyon</div>
+                            <div class="step-description">
+                                Ne öğrendik? Ne yapmalıyız?<br>
+                                <em>Analiz → Karar → Eylem</em>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box warning">
+                    <h3>⚠️ Yaygın Hatalar</h3>
+                    <ul style="margin-top: 1rem; line-height: 2;">
+                        <li><strong>Correlation ≠ Causation:</strong> İlişki var diye neden-sonuç var demek değil!</li>
+                        <li><strong>Cherry-picking:</strong> Sadece istediğiniz sonucu gösteren verileri seçmek</li>
+                        <li><strong>P-hacking:</strong> İstatistiksel anlamlılığı "zorlamak"</li>
+                        <li><strong>Small sample size:</strong> Yetersiz veriyle genelleme yapmak</li>
+                        <li><strong>Ignoring outliers:</strong> Aykırı değerleri göz ardı etmek</li>
+                    </ul>
+                </div>
+
+                <div class="activity">
+                    <h3 class="activity-title">🤔 Mini Quiz (2 dk)</h3>
+                    <p>Hangisi doğru?</p>
+                    <div style="background: rgba(255,255,255,0.2); padding: 1rem; border-radius: 8px; margin: 1rem 0; font-size: 0.95rem; line-height: 2.5;">
+                        <strong>1.</strong> Yüksek protein alımı ile yüksek kas kütlesi arasında korelasyon buldunuz. 
+                        Bu demektir ki:<br>
+                        a) Protein yemek kas yapar ✗<br>
+                        b) İlişki var, ama neden-sonuç değil ✓<br>
+                        c) Protein gereksiz ✗<br><br>
+                        <strong>2.</strong> Veri analizinin en çok zaman alan adımı:<br>
+                        a) Veri toplama ✗<br>
+                        b) Veri temizleme ✓<br>
+                        c) Görselleştirme ✗
+                    </div>
+                </div>
+
+                <div class="section-nav">
+                    <button class="btn btn-outline" onclick="showSection('intro')">← Geri</button>
+                    <button class="btn btn-primary" onclick="showSection('python')">Python Basics →</button>
+                </div>
+            </section>
+
+            <!-- Section: Python Basics -->
+            <section id="python" class="section">
+                <div class="section-header">
+                    <span class="section-icon">🐍</span>
+                    <div>
+                        <h2 class="section-title">Python Basics for Data Analysis</h2>
+                        <p class="section-subtitle">Sıfırdan Analiz Kodu</p>
+                    </div>
+                </div>
+
+                <div class="info-box info">
+                    <h3>🐍 Neden Python?</h3>
+                    <p style="margin-top: 1rem;">
+                        <strong>Python</strong>, veri analizinde dünya standardı. Neden?
+                    </p>
+                    <ul class="check-list" style="margin-top: 1rem;">
+                        <li>Kolay öğrenilir - İngilizce'ye yakın syntax</li>
+                        <li>Güçlü kütüphaneler - pandas, numpy, matplotlib, seaborn...</li>
+                        <li>Geniş topluluk - Her sorunun cevabı var</li>
+                        <li>AI entegrasyonu - ChatGPT, Claude, Copilot ile çok uyumlu</li>
+                        <li>Ücretsiz ve açık kaynak</li>
+                    </ul>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1rem;">📚 Temel Python - Veri Analizi İçin Minimum Bilgi</h3>
+
+                <div class="card python">
+                    <h4 class="card-title">
+                        <span class="python-badge">Python</span>
+                        1. Variables & Data Types
+                    </h4>
+                    <div class="code-block" style="margin-top: 1rem;">
+                        <button class="copy-btn" onclick="copyCode(this, 'python-basics-1')">📋 Kopyala</button>
+                        <pre id="python-basics-1"><span class="comment"># Değişkenler - veri saklama</span>
+hasta_adi = <span class="string">"Ahmet Yılmaz"</span>      <span class="comment"># String (metin)</span>
+yas = 35                      <span class="comment"># Integer (tam sayı)</span>
+kilo = 78.5                   <span class="comment"># Float (ondalıklı sayı)</span>
+diyabet = True                <span class="comment"># Boolean (doğru/yanlış)</span>
+
+<span class="comment"># Listeler - birden fazla değer</span>
+kilolar = [78.5, 77.2, 76.8, 75.9]
+besinler = [<span class="string">"elma"</span>, <span class="string">"tavuk"</span>, <span class="string">"pilav"</span>]
+
+<span class="comment"># Yazdırma</span>
+<span class="keyword">print</span>(<span class="string">"Hasta adı:"</span>, hasta_adi)
+<span class="keyword">print</span>(<span class="string">"Ortalama kilo:"</span>, <span class="function">sum</span>(kilolar) / <span class="function">len</span>(kilolar))</pre>
+                    </div>
+                </div>
+
+                <div class="card python">
+                    <h4 class="card-title">
+                        <span class="python-badge">Python</span>
+                        2. Pandas - Veri Manipülasyonu
+                    </h4>
+                    <p style="margin-top: 0.5rem; color: var(--text-gray);">
+                        <strong>Pandas:</strong> Excel'in Python versiyonu - tablo şeklinde veri işleme
+                    </p>
+                    <div class="code-block" style="margin-top: 1rem;">
+                        <button class="copy-btn" onclick="copyCode(this, 'pandas-1')">📋 Kopyala</button>
+                        <pre id="pandas-1"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+<span class="comment"># Excel dosyasını oku</span>
+df = pd.<span class="function">read_excel</span>(<span class="string">"hasta_verileri.xlsx"</span>)
+
+<span class="comment"># İlk 5 satırı göster</span>
+<span class="keyword">print</span>(df.<span class="function">head</span>())
+
+<span class="comment"># Temel istatistikler</span>
+<span class="keyword">print</span>(df.<span class="function">describe</span>())
+
+<span class="comment"># Filtreleme: 30 yaş üstü hastalar</span>
+yasli_hastalar = df[df[<span class="string">'yas'</span>] > 30]
+
+<span class="comment"># Gruplama: Cinsiyete göre ortalama kilo</span>
+cinsiyet_ortalama = df.<span class="function">groupby</span>(<span class="string">'cinsiyet'</span>)[<span class="string">'kilo'</span>].<span class="function">mean</span>()</pre>
+                    </div>
+                </div>
+
+                <div class="card python">
+                    <h4 class="card-title">
+                        <span class="python-badge">Python</span>
+                        3. Görselleştirme - Matplotlib & Seaborn
+                    </h4>
+                    <div class="code-block" style="margin-top: 1rem;">
+                        <button class="copy-btn" onclick="copyCode(this, 'viz-1')">📋 Kopyala</button>
+                        <pre id="viz-1"><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+<span class="keyword">import</span> seaborn <span class="keyword">as</span> sns
+
+<span class="comment"># Basit çizgi grafiği</span>
+plt.<span class="function">plot</span>(kilolar)
+plt.<span class="function">xlabel</span>(<span class="string">"Hafta"</span>)
+plt.<span class="function">ylabel</span>(<span class="string">"Kilo (kg)"</span>)
+plt.<span class="function">title</span>(<span class="string">"Kilo Takibi"</span>)
+plt.<span class="function">show</span>()
+
+<span class="comment"># Histogram - dağılım gösterme</span>
+plt.<span class="function">hist</span>(df[<span class="string">'yas'</span>], bins=10)
+plt.<span class="function">xlabel</span>(<span class="string">"Yaş"</span>)
+plt.<span class="function">ylabel</span>(<span class="string">"Frekans"</span>)
+plt.<span class="function">show</span>()
+
+<span class="comment"># Scatter plot - ilişki gösterme</span>
+plt.<span class="function">scatter</span>(df[<span class="string">'protein_alimlari'</span>], df[<span class="string">'kas_kutlesi'</span>])
+plt.<span class="function">xlabel</span>(<span class="string">"Protein Alımı (g)"</span>)
+plt.<span class="function">ylabel</span>(<span class="string">"Kas Kütlesi (kg)"</span>)
+plt.<span class="function">show</span>()</pre>
+                    </div>
+                </div>
+
+                <div class="info-box success">
+                    <h3>💡 AI ile Python Öğrenmek</h3>
+                    <p style="margin-top: 1rem;">
+                        <strong>İyi haber:</strong> Her Python kodunu ezberlemek zorunda değilsiniz!
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        <strong>Stratejiniz:</strong>
+                    </p>
+                    <ol style="margin-top: 1rem; line-height: 2;">
+                        <li>Ne istediğinizi açık söyleyin ChatGPT/Claude'a</li>
+                        <li>Kod alın</li>
+                        <li>Kodu <strong>oku ve anla</strong> - mantığını kavra</li>
+                        <li>Çalıştır, hata varsa AI'a sor</li>
+                        <li>Modifiye etmek istersen, AI'dan yardım iste</li>
+                    </ol>
+                </div>
+
+                <div class="activity">
+                    <h3 class="activity-title">🧪 İlk Python Kodumuzu Yazalım! (10 dk)</h3>
+                    <p>Şimdi Google Colab'da ilk kodumuzu çalıştıracağız:</p>
+                    <div style="background: rgba(255,255,255,0.2); padding: 1.5rem; border-radius: 8px; margin: 1rem 0;">
+                        <strong>Adım 1:</strong> <a href="https://colab.research.google.com" target="_blank" style="color: white; font-weight: 600;">colab.research.google.com</a> adresine gidin<br>
+                        <strong>Adım 2:</strong> "New Notebook" oluşturun<br>
+                        <strong>Adım 3:</strong> Aşağıdaki kodu yapıştırın ve çalıştırın (Shift+Enter)
+                    </div>
+                    <div class="code-block" style="margin-top: 1rem;">
+                        <button class="copy-btn" onclick="copyCode(this, 'first-code')">📋 Kopyala</button>
+                        <pre id="first-code"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+
+<span class="comment"># Örnek hasta verileri oluştur</span>
+veri = {
+    <span class="string">'Hasta'</span>: [<span class="string">'A'</span>, <span class="string">'B'</span>, <span class="string">'C'</span>, <span class="string">'D'</span>, <span class="string">'E'</span>],
+    <span class="string">'Yaş'</span>: [25, 35, 45, 55, 65],
+    <span class="string">'Kilo'</span>: [70, 80, 85, 75, 68],
+    <span class="string">'Protein (g)'</span>: [50, 80, 65, 70, 55]
+}
+
+df = pd.<span class="function">DataFrame</span>(veri)
+
+<span class="comment"># Veriyi göster</span>
+<span class="keyword">print</span>(<span class="string">"Hasta Verileri:"</span>)
+<span class="keyword">print</span>(df)
+
+<span class="comment"># Ortalama hesapla</span>
+<span class="keyword">print</span>(<span class="string">"\nOrtalama yaş:"</span>, df[<span class="string">'Yaş'</span>].<span class="function">mean</span>())
+<span class="keyword">print</span>(<span class="string">"Ortalama kilo:"</span>, df[<span class="string">'Kilo'</span>].<span class="function">mean</span>())
+
+<span class="comment"># Basit grafik</span>
+plt.<span class="function">bar</span>(df[<span class="string">'Hasta'</span>], df[<span class="string">'Protein (g)'</span>])
+plt.<span class="function">xlabel</span>(<span class="string">'Hasta'</span>)
+plt.<span class="function">ylabel</span>(<span class="string">'Protein Alımı (g)'</span>)
+plt.<span class="function">title</span>(<span class="string">'Hastalara Göre Protein Alımı'</span>)
+plt.<span class="function">show</span>()</pre>
+                    </div>
+                    <div class="timer" id="python-timer">10:00</div>
+                    <div class="timer-controls">
+                        <button class="btn btn-primary" onclick="startTimer('python', 600)">⏱️ Başlat</button>
+                        <button class="btn btn-outline" onclick="resetTimer('python', 600)">🔄 Sıfırla</button>
+                    </div>
+                </div>
+
+                <div class="section-nav">
+                    <button class="btn btn-outline" onclick="showSection('why')">← Geri</button>
+                    <button class="btn btn-primary" onclick="showSection('visualization')">Görselleştirme →</button>
+                </div>
+            </section>
+
+            <!-- Section: Visualization -->
+            <section id="visualization" class="section">
+                <div class="section-header">
+                    <span class="section-icon">📈</span>
+                    <div>
+                        <h2 class="section-title">Data Visualization</h2>
+                        <p class="section-subtitle">Hikayeyi Grafikle Anlatmak</p>
+                    </div>
+                </div>
+
+                <div class="info-box info">
+                    <h3>🎨 Neden Görselleştirme?</h3>
+                    <p style="margin-top: 1rem; font-size: 1.1rem;">
+                        <strong>"Bir resim bin kelimeye bedel"</strong> - veri analizinde de geçerli!
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        İyi bir görselleştirme:
+                    </p>
+                    <ul class="check-list" style="margin-top: 1rem;">
+                        <li>Karmaşık verileri anlaşılır yapar</li>
+                        <li>Pattern'leri ve trend'leri hemen gösterir</li>
+                        <li>Outlier'ları (aykırı değerleri) belirgin yapar</li>
+                        <li>Karşılaştırmaları kolaylaştırır</li>
+                        <li>Hikayeyi etkili anlatır</li>
+                    </ul>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1rem;">📊 Temel Grafik Türleri</h3>
+
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon">📊</div>
+                        <div class="tool-name">Bar Chart (Sütun Grafik)</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            <strong>Ne için:</strong> Kategorileri karşılaştırma<br>
+                            <strong>Örnek:</strong> İlaç gruplarına göre yan etki sayısı
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">📈</div>
+                        <div class="tool-name">Line Chart (Çizgi Grafik)</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            <strong>Ne için:</strong> Zaman içindeki değişim<br>
+                            <strong>Örnek:</strong> Hasta kilosunun haftalara göre değişimi
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🔵</div>
+                        <div class="tool-name">Scatter Plot (Dağılım Grafik)</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            <strong>Ne için:</strong> İki değişken arasındaki ilişki<br>
+                            <strong>Örnek:</strong> Protein alımı vs kas kütlesi
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">📊</div>
+                        <div class="tool-name">Histogram</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            <strong>Ne için:</strong> Veri dağılımını gösterme<br>
+                            <strong>Örnek:</strong> Hasta yaşlarının dağılımı
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🥧</div>
+                        <div class="tool-name">Pie Chart (Pasta Grafik)</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            <strong>Ne için:</strong> Yüzde oranları<br>
+                            <strong>Örnek:</strong> Hastaların %40'ı diyabetik, %30'u hipertansif...
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">📦</div>
+                        <div class="tool-name">Box Plot</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            <strong>Ne için:</strong> Dağılım + outlier tespiti<br>
+                            <strong>Örnek:</strong> Farklı gruplarda kilo dağılımı
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🔥</div>
+                        <div class="tool-name">Heatmap</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            <strong>Ne için:</strong> Korelasyon matrisi<br>
+                            <strong>Örnek:</strong> Hangi değişkenler birbirine bağlı?
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🎻</div>
+                        <div class="tool-name">Violin Plot</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            <strong>Ne için:</strong> Dağılım + yoğunluk<br>
+                            <strong>Örnek:</strong> Veri dağılımının detaylı analizi
+                        </p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1rem;">🎨 Python ile Görselleştirme</h3>
+
+                <div class="card visualization">
+                    <h4 class="card-title">Örnek: Beslenme Verisi Analizi</h4>
+                    <p style="margin-top: 0.5rem; color: var(--text-gray);">
+                        100 hastanın protein alımı ve kas kütlesi verileri
+                    </p>
+                    <div class="code-block" style="margin-top: 1rem;">
+                        <button class="copy-btn" onclick="copyCode(this, 'viz-example')">📋 Kopyala</button>
+                        <pre id="viz-example"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
+<span class="keyword">import</span> seaborn <span class="keyword">as</span> sns
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Rastgele veri oluştur (demo için)</span>
+np.<span class="function">random.seed</span>(42)
+n_patients = 100
+
+data = {
+    <span class="string">'Protein (g)'</span>: np.<span class="function">random.normal</span>(70, 15, n_patients),
+    <span class="string">'Kas Kütlesi (kg)'</span>: np.<span class="function">random.normal</span>(30, 5, n_patients),
+    <span class="string">'Yaş'</span>: np.<span class="function">random.randint</span>(20, 70, n_patients),
+    <span class="string">'Cinsiyet'</span>: np.<span class="function">random.choice</span>([<span class="string">'Erkek'</span>, <span class="string">'Kadın'</span>], n_patients)
+}
+
+df = pd.<span class="function">DataFrame</span>(data)
+
+<span class="comment"># Korelasyon ekle (protein ↑ → kas ↑)</span>
+df[<span class="string">'Kas Kütlesi (kg)'</span>] = df[<span class="string">'Kas Kütlesi (kg)'</span>] + df[<span class="string">'Protein (g)'</span>] * 0.15
+
+<span class="comment"># 1. Scatter plot: Protein vs Kas Kütlesi</span>
+plt.<span class="function">figure</span>(figsize=(10, 6))
+sns.<span class="function">scatterplot</span>(data=df, x=<span class="string">'Protein (g)'</span>, y=<span class="string">'Kas Kütlesi (kg)'</span>, hue=<span class="string">'Cinsiyet'</span>)
+plt.<span class="function">title</span>(<span class="string">'Protein Alımı ve Kas Kütlesi İlişkisi'</span>)
+plt.<span class="function">show</span>()
+
+<span class="comment"># 2. Box plot: Cinsiyete göre protein alımı</span>
+plt.<span class="function">figure</span>(figsize=(8, 6))
+sns.<span class="function">boxplot</span>(data=df, x=<span class="string">'Cinsiyet'</span>, y=<span class="string">'Protein (g)'</span>)
+plt.<span class="function">title</span>(<span class="string">'Cinsiyete Göre Protein Alımı'</span>)
+plt.<span class="function">show</span>()
+
+<span class="comment"># 3. Histogram: Yaş dağılımı</span>
+plt.<span class="function">figure</span>(figsize=(10, 6))
+plt.<span class="function">hist</span>(df[<span class="string">'Yaş'</span>], bins=20, edgecolor=<span class="string">'black'</span>)
+plt.<span class="function">xlabel</span>(<span class="string">'Yaş'</span>)
+plt.<span class="function">ylabel</span>(<span class="string">'Hasta Sayısı'</span>)
+plt.<span class="function">title</span>(<span class="string">'Hasta Yaş Dağılımı'</span>)
+plt.<span class="function">show</span>()
+
+<span class="comment"># 4. Korelasyon heatmap</span>
+plt.<span class="function">figure</span>(figsize=(8, 6))
+correlation = df[[<span class="string">'Protein (g)'</span>, <span class="string">'Kas Kütlesi (kg)'</span>, <span class="string">'Yaş'</span>]].<span class="function">corr</span>()
+sns.<span class="function">heatmap</span>(correlation, annot=<span class="keyword">True</span>, cmap=<span class="string">'coolwarm'</span>, center=0)
+plt.<span class="function">title</span>(<span class="string">'Değişkenler Arası Korelasyon'</span>)
+plt.<span class="function">show</span>()</pre>
+                    </div>
+                    <div class="chart-placeholder">
+                        <p style="font-size: 1.5rem; color: var(--text-gray);">
+                            📊 Grafikler burada görünecek<br>
+                            <span style="font-size: 1rem;">(Colab'da çalıştırınca)</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-box success">
+                    <h3>💡 İyi Görselleştirme İpuçları</h3>
+                    <ul class="check-list" style="margin-top: 1rem;">
+                        <li>Başlık ve eksen etiketleri net olsun</li>
+                        <li>Renkleri anlamlı kullan (renk körü dostluk)</li>
+                        <li>Legend (açıklama) ekle gerekirse</li>
+                        <li>Çok fazla bilgi yükleme - basit tut</li>
+                        <li>Doğru grafik türünü seç - her veri için uygun grafik farklı</li>
+                    </ul>
+                </div>
+
+                <div class="section-nav">
+                    <button class="btn btn-outline" onclick="showSection('python')">← Geri</button>
+                    <button class="btn btn-primary" onclick="showSection('ai-tools')">AI Tools →</button>
+                </div>
+            </section>
+
+            <!-- Section: AI Tools -->
+            <section id="ai-tools" class="section">
+                <div class="section-header">
+                    <span class="section-icon">🤖</span>
+                    <div>
+                        <h2 class="section-title">AI-Assisted Data Analysis</h2>
+                        <p class="section-subtitle">Süper Güç Kombinasyonu</p>
+                    </div>
+                </div>
+
+                <div class="info-box success">
+                    <h3>🎯 AI + Data Analysis = 🚀</h3>
+                    <p style="margin-top: 1rem; font-size: 1.1rem;">
+                        AI, veri analizinde <strong>oyunun kurallarını değiştirdi!</strong>
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        Artık veri analizi için:
+                    </p>
+                    <ul style="margin-top: 1rem; line-height: 2;">
+                        <li>✅ Kodlama uzmanı olmak zorunda değilsiniz</li>
+                        <li>✅ İstatistik formüllerini ezberlemek gerekmez</li>
+                        <li>✅ Saatlerce dokümantasyon okumaya gerek yok</li>
+                        <li>✅ Hata ayıklama çok daha kolay</li>
+                    </ul>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1rem;">🛠️ AI Data Analysis Tools</h3>
+
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon">💬</div>
+                        <div class="tool-name">ChatGPT Code Interpreter</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            <strong>Özellik:</strong> Python çalıştırır, grafik yapar<br>
+                            <strong>Artı:</strong> Dosya yükle, analiz iste, sonuç al<br>
+                            <strong>Eksi:</strong> Plus subscription gerekli
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🧠</div>
+                        <div class="tool-name">Claude 3.5 Sonnet</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            <strong>Özellik:</strong> Artifacts ile kod + görsel<br>
+                            <strong>Artı:</strong> Çok iyi kod açıklaması<br>
+                            <strong>Eksi:</strong> Dosya yükleme sınırlı
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🔷</div>
+                        <div class="tool-name">Google Gemini</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            <strong>Özellik:</strong> Google Sheets entegrasyonu<br>
+                            <strong>Artı:</strong> Ücretsiz, hızlı<br>
+                            <strong>Eksi:</strong> Code execution sınırlı
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🐙</div>
+                        <div class="tool-name">GitHub Copilot</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            <strong>Özellik:</strong> IDE'de kod önerileri<br>
+                            <strong>Artı:</strong> Gerçek zamanlı yardım<br>
+                            <strong>Eksi:</strong> Ücretli, teknik kullanıcı için
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">📊</div>
+                        <div class="tool-name">Julius AI</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            <strong>Özellik:</strong> Özellikle data analysis için<br>
+                            <strong>Artı:</strong> Çok kolay kullanım<br>
+                            <strong>Eksi:</strong> Premium özellikleri ücretli
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🔬</div>
+                        <div class="tool-name">Google Colab + AI</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            <strong>Özellik:</strong> Ücretsiz Python + ChatGPT combo<br>
+                            <strong>Artı:</strong> En esnek çözüm<br>
+                            <strong>Eksi:</strong> Biraz teknik bilgi gerekir
+                        </p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1rem;">🎯 AI ile Veri Analizi Workflow</h3>
+
+                <div class="step-guide">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <div class="step-title">Veriyi AI'ya Ver</div>
+                            <div class="step-description">
+                                <span class="ai-badge">ChatGPT</span> Excel/CSV dosyasını yükle<br>
+                                Veya Google Sheets linkini paylaş
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <div class="step-title">Sorunuzu Sor</div>
+                            <div class="step-description">
+                                <em>"Bu veride protein alımı ile kas kütlesi arasında ilişki var mı? 
+                                Analiz et ve görselleştir."</em>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <div class="step-title">AI Analiz Yapar</div>
+                            <div class="step-description">
+                                • Veriyi temizler<br>
+                                • İstatistiksel analiz yapar<br>
+                                • Grafik oluşturur<br>
+                                • Sonuçları açıklar
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <div class="step-title">İyileştir ve Rafine Et</div>
+                            <div class="step-description">
+                                <em>"Bu grafikte yaşa göre renk kodu ekle"</em><br>
+                                <em>"Korelasyon katsayısını da göster"</em><br>
+                                <em>"Sadece 30 yaş üstü hastalara bak"</em>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <div class="step-title">Kodu İndir (Opsiyonel)</div>
+                            <div class="step-description">
+                                AI'nın yazdığı Python kodunu indir<br>
+                                Kendi bilgisayarında veya Colab'da çalıştır
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1rem;">💬 İyi Prompt Örnekleri</h3>
+
+                <div class="card ai-tool">
+                    <h4 class="card-title">
+                        <span class="ai-badge">Prompt</span>
+                        Veri Keşfi (Exploratory Data Analysis)
+                    </h4>
+                    <div class="code-block" style="margin-top: 1rem;">
+                        <button class="copy-btn" onclick="copyCode(this, 'prompt-1')">📋 Kopyala</button>
+                        <pre id="prompt-1">"Bu Excel dosyasında hasta verileri var. Şunları yap:
+
+1. İlk 10 satırı göster
+2. Temel istatistikleri (mean, median, std) hesapla
+3. Eksik veri var mı kontrol et
+4. Her sayısal değişken için histogram çiz
+5. Korelasyon matrisi oluştur ve heatmap ile göster
+6. İlginç pattern veya outlier bulabilir misin?
+
+Bulguları adım adım açıkla."</pre>
+                    </div>
+                </div>
+
+                <div class="card ai-tool">
+                    <h4 class="card-title">
+                        <span class="ai-badge">Prompt</span>
+                        Hipotez Testi
+                    </h4>
+                    <div class="code-block" style="margin-top: 1rem;">
+                        <button class="copy-btn" onclick="copyCode(this, 'prompt-2')">📋 Kopyala</button>
+                        <pre id="prompt-2">"Hipotezim: Yüksek protein alımı, daha yüksek kas kütlesiyle ilişkilidir.
+
+Bu veride:
+1. Protein alımı ile kas kütlesi arasında korelasyon var mı? (Pearson/Spearman)
+2. İstatistiksel olarak anlamlı mı? (p-value)
+3. Scatter plot çiz ve trend line ekle
+4. Farklı yaş gruplarında bu ilişki değişiyor mu?
+5. Sonuçları yorumla - klinik açıdan anlamlı mı?
+
+UYARI: Korelasyon ≠ nedensellik - bunu vurgula."</pre>
+                    </div>
+                </div>
+
+                <div class="card ai-tool">
+                    <h4 class="card-title">
+                        <span class="ai-badge">Prompt</span>
+                        Karşılaştırmalı Analiz
+                    </h4>
+                    <div class="code-block" style="margin-top: 1rem;">
+                        <button class="copy-btn" onclick="copyCode(this, 'prompt-3')">📋 Kopyala</button>
+                        <pre id="prompt-3">"İki farklı diyet programı (A ve B) uygulandı. 
+Veriler: program, başlangıç kilosu, bitiş kilosu, süre...
+
+Analiz et:
+1. Hangi program daha etkili? (ortalama kilo kaybı)
+2. İstatistiksel olarak anlamlı fark var mı? (t-test)
+3. Box plot ile karşılaştır
+4. Başlangıç kilosu etkili mi? (subgroup analysis)
+5. Dropout oranı her programda ne?
+
+Sonuçları tablo ve grafikle özetle."</pre>
+                    </div>
+                </div>
+
+                <div class="info-box warning">
+                    <h3>⚠️ AI ile Analiz Yaparken Dikkat!</h3>
+                    <ul style="margin-top: 1rem; line-height: 2;">
+                        <li><strong>Veri güvenliği:</strong> Hassas hasta verisi yüklemeyin!</li>
+                        <li><strong>Doğrulama:</strong> AI'nın sonuçlarını körü körüne kabul etmeyin</li>
+                        <li><strong>İstatistiksel anlam:</strong> p-value, confidence interval anlamlarını öğrenin</li>
+                        <li><strong>Bias:</strong> AI, verideki bias'ı görmez - siz kontrol edin</li>
+                        <li><strong>Yorumlama:</strong> Klinik/pratik anlam > istatistiksel anlam</li>
+                    </ul>
+                </div>
+
+                <div class="section-nav">
+                    <button class="btn btn-outline" onclick="showSection('visualization')">← Geri</button>
+                    <button class="btn btn-primary" onclick="showSection('handson')">Hands-On →</button>
+                </div>
+            </section>
+
+            <!-- Section: Hands-On -->
+            <section id="handson" class="section">
+                <div class="section-header">
+                    <span class="section-icon">💻</span>
+                    <div>
+                        <h2 class="section-title">Hands-On: Gerçek Veri Analizi</h2>
+                        <p class="section-subtitle">Şimdi Uygulama Zamanı!</p>
+                    </div>
+                </div>
+
+                <div class="activity">
+                    <h3 class="activity-title">🚀 Canlı Demo: Beslenme Verisi Analizi</h3>
+                    <p>Şimdi hep birlikte gerçek bir veri seti analiz edeceğiz!</p>
+                    <div style="background: rgba(255,255,255,0.2); padding: 1.5rem; border-radius: 8px; margin: 1rem 0;">
+                        <strong>Veri Seti:</strong> 200 kişinin beslenme ve sağlık verileri<br>
+                        <strong>Değişkenler:</strong> Yaş, cinsiyet, kilo, boy, BMI, protein, karbonhidrat, yağ alımı, egzersiz süresi, kan şekeri, kolesterol<br>
+                        <strong>Görev:</strong> Protein alımı ile sağlık göstergeleri arasında ilişki var mı?
+                    </div>
+                </div>
+
+                <div class="info-box info">
+                    <h3>📊 Demo Senaryosu</h3>
+                    <p style="margin-top: 1rem;">
+                        Ekranda ChatGPT Code Interpreter kullanarak adım adım göstereceğim:
+                    </p>
+                    <ol style="margin-top: 1rem; line-height: 2.5;">
+                        <li>Veri setini yükle</li>
+                        <li>İlk bakış - veri keşfi</li>
+                        <li>Veri temizleme (eksik veri, outlier)</li>
+                        <li>Korelasyon analizi</li>
+                        <li>Görselleştirme (scatter, heatmap, box plot)</li>
+                        <li>İstatistiksel test (correlation coefficient, p-value)</li>
+                        <li>Sonuçları yorumlama</li>
+                    </ol>
+                </div>
+
+                <div class="data-viz-demo">
+                    <div class="demo-placeholder">🖥️</div>
+                    <h3>Canlı Demo Alanı</h3>
+                    <p style="color: var(--text-gray); margin-top: 1rem;">
+                        Derste ekranda beraber yapacağız.<br>
+                        Kodlar ve grafikler burada görünecek!
+                    </p>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1rem;">👨‍💻 Şimdi Sizin Sıranız! (30 dakika)</h3>
+
+                <div class="activity">
+                    <h3 class="activity-title">🎯 Kendi Analizinizi Yapın</h3>
+                    <p>3 seçeneğiniz var - birini seçin ve analiz edin:</p>
+                    <div style="background: rgba(255,255,255,0.2); padding: 1.5rem; border-radius: 8px; margin: 1rem 0; line-height: 2.5;">
+                        <strong>Seçenek A:</strong> Demo'daki veri setini kullan, farklı hipotez test et<br>
+                        (Örn: Egzersiz süresi ile kolesterol ilişkisi)<br><br>
+                        
+                        <strong>Seçenek B:</strong> Kendi fake veriyi oluştur (AI'dan iste)<br>
+                        (Örn: "100 hastanın ilaç yan etki verisi oluştur")<br><br>
+                        
+                        <strong>Seçenek C:</strong> Açık kaynak sağlık verisi bul ve analiz et<br>
+                        (Kaggle, UCI Machine Learning Repository)
+                    </div>
+                    <p style="margin-top: 1rem; font-weight: 600;">
+                        Hedef: En az 3 grafik ve 1 istatistiksel analiz yapın!
+                    </p>
+                    <div class="timer" id="handson-timer">30:00</div>
+                    <div class="timer-controls">
+                        <button class="btn btn-primary" onclick="startTimer('handson', 1800)">⏱️ Başlat</button>
+                        <button class="btn btn-outline" onclick="resetTimer('handson', 1800)">🔄 Sıfırla</button>
+                    </div>
+                </div>
+
+                <div class="info-box success">
+                    <h3>💡 Pratik Yaparken İpuçları</h3>
+                    <ul class="check-list" style="margin-top: 1rem;">
+                        <li>Küçük başlayın - önce basit sorular sorun</li>
+                        <li>Adım adım ilerleyin - her adımı kontrol edin</li>
+                        <li>AI'dan açıklama isteyin - "bu kod ne yapıyor?"</li>
+                        <li>Hata alırsanız panik yapmayın - AI'a hatayı gösterin</li>
+                        <li>Grafikleri kaydedin - ödevde kullanabilirsiniz</li>
+                    </ul>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1rem;">🎤 Paylaşım Zamanı</h3>
+
+                <div class="card">
+                    <h4 class="card-title">Bulguları Paylaşalım!</h4>
+                    <p style="margin-top: 1rem; color: var(--text-gray);">
+                        2-3 kişi ekrana gelip gösterecek:
+                    </p>
+                    <ul style="margin-top: 1rem; line-height: 2; color: var(--text-gray);">
+                        <li>Hangi soruyu araştırdınız?</li>
+                        <li>Ne buldunuz? (grafik göster)</li>
+                        <li>En büyük zorluk neydi?</li>
+                        <li>AI yardımı nasıl oldu?</li>
+                    </ul>
+                </div>
+
+                <div class="section-nav">
+                    <button class="btn btn-outline" onclick="showSection('ai-tools')">← Geri</button>
+                    <button class="btn btn-primary" onclick="showSection('homework')">Ödev →</button>
+                </div>
+            </section>
+
+            <!-- Section: Homework -->
+            <section id="homework" class="section">
+                <div class="section-header">
+                    <span class="section-icon">📚</span>
+                    <div>
+                        <h2 class="section-title">Bu Haftanın Ödevi</h2>
+                        <p class="section-subtitle">"Health Data Analysis Project"</p>
+                    </div>
+                </div>
+
+                <div class="info-box info">
+                    <h3>🎯 Ödev Amacı</h3>
+                    <p style="margin-top: 1rem;">
+                        Kendi alanınızda bir <strong>gerçek soru</strong> belirleyip, 
+                        veri analizi ile cevap bulmak. AI araçlarını kullanarak 
+                        profesyonel bir analiz raporu hazırlamak.
+                    </p>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1rem;">📋 Görev Detayları</h3>
+
+                <div class="step-guide">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <div class="step-title">Araştırma Sorusu Belirle</div>
+                            <div class="step-description">
+                                Kendi alanınızdan ilginç bir soru seçin:<br><br>
+                                <strong>Eczacılık:</strong> "Yaş ile ilaç yan etki sıklığı ilişkili mi?"<br>
+                                <strong>Beslenme:</strong> "Kahvaltı yapma ile BMI arasında ilişki var mı?"<br>
+                                <strong>Hemşirelik:</strong> "Vital signs hangi demografik değişkenlerle ilişkili?"
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <div class="step-title">Veri Bulma/Oluşturma</div>
+                            <div class="step-description">
+                                <strong>Seçenek A:</strong> Açık kaynak veri bul (Kaggle, UCI, WHO)<br>
+                                <strong>Seçenek B:</strong> AI'dan gerçekçi fake veri oluşturmasını iste<br>
+                                <strong>Seçenek C:</strong> Kendi topladığınız veri (varsa - anonim olmalı)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <div class="step-title">AI ile Analiz Yap</div>
+                            <div class="step-description">
+                                ChatGPT, Claude veya diğer AI tool kullanarak:<br>
+                                • Veri keşfi (EDA)<br>
+                                • İstatistiksel analiz<br>
+                                • En az 4 farklı görselleştirme<br>
+                                • Sonuçları yorumla
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <div class="step-title">Rapor Hazırla</div>
+                            <div class="step-description">
+                                Bulguları profesyonel rapor formatında sun
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1rem;">📝 Rapor Formatı</h3>
+
+                <div class="card">
+                    <h4 class="card-title">Rapor Yapısı (6-8 sayfa)</h4>
+                    <div class="code-block" style="margin-top: 1rem;">
+                        <button class="copy-btn" onclick="copyCode(this, 'hw-format')">📋 Kopyala</button>
+                        <pre id="hw-format">═══════════════════════════════════════════
+HEALTH DATA ANALYSIS PROJECT
+[Projenizin Başlığı]
+[Adınız - Bölümünüz]
+═══════════════════════════════════════════
+
+1. GİRİŞ
+───────────────────────────────────────────
+**Araştırma Sorusu:**
+[Neyi araştırıyorsunuz?]
+
+**Hipotez:**
+[Beklentiniz ne? Örn: "Protein alımı ile kas kütlesi pozitif korelasyon gösterir"]
+
+**Neden Önemli:**
+[Bu sorunun cevabı neden önemli? Pratikte ne işe yarar?]
+
+2. METODOLOJİ
+───────────────────────────────────────────
+**Veri Kaynağı:**
+[Veriyi nereden aldınız? Kaç satır, kaç değişken?]
+
+**Değişkenler:**
+- Bağımlı değişken: [Y]
+- Bağımsız değişken(ler): [X1, X2...]
+- Kontrol değişkenleri: [Z1, Z2...]
+
+**Analiz Araçları:**
+- AI Tool: [ChatGPT / Claude / Gemini / ...]
+- Python kütüphaneleri: pandas, matplotlib, seaborn...
+
+3. VERİ KEŞFİ (EDA)
+───────────────────────────────────────────
+**Temel İstatistikler:**
+[Tablo: mean, median, std, min, max]
+
+**Veri Kalitesi:**
+- Eksik veri: [% kaç?]
+- Outlier: [Var mı? Nasıl ele aldınız?]
+- Veri dağılımı: [Normal mi? Skewed mi?]
+
+**GRAFİK 1: Histogram / Box Plot**
+[Değişkenlerin dağılımını göster]
+
+4. İLİŞKİ ANALİZİ
+───────────────────────────────────────────
+**Korelasyon Analizi:**
+[Korelasyon katsayısı, p-value]
+
+**GRAFİK 2: Scatter Plot**
+[X vs Y ilişkisini göster]
+
+**GRAFİK 3: Heatmap**
+[Tüm değişkenler arası korelasyon]
+
+5. KARŞILAŞTIRMALI ANALİZ (varsa)
+───────────────────────────────────────────
+**Gruplar Arası Fark:**
+[Örn: Erkek vs Kadın, Yaş grupları...]
+
+**İstatistiksel Test:**
+[t-test / ANOVA / Chi-square sonuçları]
+
+**GRAFİK 4: Box Plot / Bar Chart**
+[Gruplar arası karşılaştırma]
+
+6. SONUÇLAR ve TARTIŞMA
+───────────────────────────────────────────
+**Ana Bulgular:**
+- [Bulgu 1]
+- [Bulgu 2]
+- [Bulgu 3]
+
+**Yorumlama:**
+[Bulgular ne anlama geliyor? Hipoteziniz doğrulandı mı?]
+
+**Klinik/Pratik Anlam:**
+[Bu bulgular pratikte nasıl kullanılabilir?]
+
+**Limitasyonlar:**
+- [Veri sınırlamaları]
+- [Metodolojik kısıtlar]
+- [Korelasyon ≠ nedensellik uyarısı]
+
+7. SONUÇ ve ÖNERİLER
+───────────────────────────────────────────
+**Özet:**
+[1-2 paragraf sonuç]
+
+**Gelecek Araştırmalar İçin:**
+[Bu çalışma nasıl geliştirilebilir?]
+
+8. AI KULLANIMI REFLEKSİYONU
+───────────────────────────────────────────
+**Hangi AI Tool Kullandınız:**
+[ChatGPT / Claude / etc.]
+
+**AI Nasıl Yardımcı Oldu:**
+- [Pozitif deneyimler]
+- [Zorluklar]
+- [Öğrendikleriniz]
+
+**Kod Örnekleri:**
+[2-3 önemli kod snippet ekleyin - AI'nın yazdığı]
+
+**Sürprizler:**
+[AI sizi neyle şaşırttı? İyi/kötü]
+
+9. EKLER
+───────────────────────────────────────────
+- Tam Python kodu (opsiyonel)
+- Ham veri özeti (ilk 20 satır)
+- Ek grafikler (varsa)
+
+═══════════════════════════════════════════</pre>
+                    </div>
+                </div>
+
+                <div class="info-box warning">
+                    <h3>📤 Teslim Bilgileri</h3>
+                    <ul style="margin-top: 1rem; line-height: 2;">
+                        <li><strong>Format:</strong> PDF (grafikler dahil)</li>
+                        <li><strong>Uzunluk:</strong> 6-8 sayfa (grafikler dahil)</li>
+                        <li><strong>Grafikler:</strong> Yüksek çözünürlüklü, okunabilir</li>
+                        <li><strong>Font:</strong> Arial 11pt, 1.5 satır aralık</li>
+                        <li><strong>Tarih:</strong> 2 hafta sonra</li>
+                        <li><strong>E-posta:</strong> ersin.gundeger@istun.edu.tr</li>
+                        <li><strong>Konu:</strong> [Adınız Soyadınız] - Hafta 7 Ödevi - Data Analysis</li>
+                    </ul>
+                </div>
+
+                <div class="info-box success">
+                    <h3>💡 İpuçları</h3>
+                    <ul class="check-list" style="margin-top: 1rem;">
+                        <li>Basit bir soru seçin - ilk defa analiz yapıyorsunuz</li>
+                        <li>Veri temizlemeyi atlama - en önemli adım!</li>
+                        <li>Grafikleriniz anlaşılır olsun - başlık, eksen etiketleri</li>
+                        <li>İstatistiksel anlamlılık ≠ pratik önem - ikisini de düşünün</li>
+                        <li>AI reflection kısmını ciddiye alın - çok öğretici</li>
+                        <li>Erken başlayın - son gün yetişmez!</li>
+                    </ul>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1rem;">🌟 Bonus Puan Fırsatları</h3>
+
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon">🎨</div>
+                        <div class="tool-name">İleri Görselleştirme (+3)</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            Interactive dashboard / 3D plot / animasyon
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">📊</div>
+                        <div class="tool-name">İleri İstatistik (+4)</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            Regression, ANOVA, Machine Learning
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🎓</div>
+                        <div class="tool-name">Akademik Sunum (+3)</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            Poster veya slide deck hazırlayın
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🔬</div>
+                        <div class="tool-name">Gerçek Veri (+5)</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            Fake data değil, gerçek açık kaynak veri
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 2rem;">
+                    <h4 class="card-title">❓ Sorularınız mı var?</h4>
+                    <p style="margin-top: 1rem; line-height: 1.8;">
+                        Ödevle ilgili herhangi bir sorunuz olursa:<br>
+                        📧 <strong>ersin.gundeger@istun.edu.tr</strong><br>
+                        Veya dersten sonra ofis saatlerinde gelebilirsiniz!
+                    </p>
+                </div>
+
+                <div class="section-nav">
+                    <button class="btn btn-outline" onclick="showSection('handson')">← Geri</button>
+                    <button class="btn btn-secondary" onclick="showSection('intro')">🏠 Başa Dön</button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>📊 Yapay Zeka ile Diyalog, Prompt Mühendisliği ve Eleştirel Düşünme</p>
+            <p style="margin-top: 0.5rem; opacity: 0.8;">Hafta 7: Data Analysis & Visualization with AI</p>
+            <p style="margin-top: 1rem;">
+                👨‍🏫 <strong>Dr. Ersin Gündeğer</strong> | 
+                📧 <a href="mailto:ersin.gundeger@istun.edu.tr">ersin.gundeger@istun.edu.tr</a>
+            </p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">
+                "Data is the new oil, but insights are the refined fuel!" 🚀
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Section Navigation
+        let currentSection = 'intro';
+        const sections = ['intro', 'why', 'python', 'visualization', 'ai-tools', 'handson', 'homework'];
+        
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            currentSection = sectionId;
+            updateProgress();
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function updateProgress() {
+            const sectionIndex = sections.indexOf(currentSection);
+            const progress = ((sectionIndex + 1) / sections.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+        
+        // Timer Functionality
+        const timers = {};
+        
+        function startTimer(id, seconds) {
+            if (timers[id]) {
+                clearInterval(timers[id].interval);
+            }
+            
+            timers[id] = {
+                remaining: seconds,
+                interval: setInterval(() => {
+                    timers[id].remaining--;
+                    updateTimerDisplay(id);
+                    
+                    if (timers[id].remaining <= 0) {
+                        clearInterval(timers[id].interval);
+                        alert('⏰ Süre doldu!');
+                    }
+                }, 1000)
+            };
+        }
+        
+        function resetTimer(id, seconds) {
+            if (timers[id]) {
+                clearInterval(timers[id].interval);
+            }
+            timers[id] = { remaining: seconds };
+            updateTimerDisplay(id);
+        }
+        
+        function updateTimerDisplay(id) {
+            const minutes = Math.floor(timers[id].remaining / 60);
+            const seconds = timers[id].remaining % 60;
+            const display = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            document.getElementById(id + '-timer').textContent = display;
+        }
+        
+        // Copy Code Functionality
+        function copyCode(button, codeId) {
+            const code = document.getElementById(codeId).textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                button.textContent = '✓ Kopyalandı!';
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.textContent = '📋 Kopyala';
+                    button.classList.remove('copied');
+                }, 2000);
+            });
+        }
+        
+        // Initialize
+        updateProgress();
+        
+        // Initialize timers
+        resetTimer('python', 600);
+        resetTimer('handson', 1800);
+    </script>
+</body>
+</html>
